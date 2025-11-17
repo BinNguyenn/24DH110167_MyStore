@@ -1,0 +1,91 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.ProductSearchVM
+@using PagedList.Mvc;
+
+
+<head>
+    <style>
+        img {
+            width: 150px;
+            height: 150px;
+        }
+    </style>
+</head>
+
+@*Hiển thị sản phẩm*@
+@if (Model.Products != null && Model.Products.Any())
+{
+    <h2>DANH SÁCH SẢN PHẨM</h2>
+    <table class="table bg-info table-responsive ">
+        <thead>
+            <tr>
+                <th class="bg-success col-md-2">
+                    Hình ảnh
+                </th>
+                <th class="bg-success col-md-2">
+                    Tên sản phẩm
+                </th>
+
+                <th class="bg-success col-md-2">
+                    Đơn giá
+                </th>
+
+                <th class="bg-success col-md-2">
+                    Danh mục
+                </th>
+
+                <th class="bg-success col-md-5"> </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td>
+                        <img src="@Html.DisplayFor(modelItem => product.ProductImage)" />
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => product.ProductName)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => product.ProductPrice)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => product.Category.CategoryName)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Sửa", "Edit", new { id = product.ProductID, @class = "btn btn-primary btn-sm " }) |
+                        @Html.ActionLink("Chi tiết", "Details", new { id = product.ProductID, @class = "btn btn-primary  btn-sm" }) |
+                        @Html.ActionLink("Xóa", "Delete", new { id = product.ProductID, @class = "btn btn-primary  btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    //hiển thị phân trang
+    <div class="pagination-container">
+        @Html.PagedListPager(Model.Products, page => Url.Action("Index",
+        new
+        {
+            page,
+            sortOrder = Model.SortOrder,
+            searchTerm = Model.SearchTerm,
+            minPrice = Model.MinPrice,
+            maxPrice = Model.MaxPrice
+        }))
+    </div>
+
+}
+else
+{
+    <h2>KHÔNG TÌM ĐƯƠC SẢN PHẨM PHÙ HỢP</h2>
+}
+
+<div class="form-group">
+    <div class="col-md-md-offset-8 col-md-4">
+        @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary btn-sm" })
+    </div>
+</div>
+

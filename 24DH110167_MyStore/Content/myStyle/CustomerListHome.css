@@ -1,0 +1,101 @@
+﻿/* BANNER */
+.banner {
+    background-image: url('../banner/banner.jpg');
+    /* SỬA ĐỔI QUAN TRỌNG: Thay 'cover' bằng 'contain' */
+    background-size: cover;
+    /* Thiết lập lại để ảnh không bị lặp */
+    background-repeat: no-repeat;
+    /* Căn giữa ảnh nền trong khối banner */
+    background-position: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1000px; /* Tăng chiều cao để có chỗ cho ảnh (có thể cần điều chỉnh) */
+    width: 100%;
+}
+
+.banner-content {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+}
+
+
+.btnBanner {
+    border-radius: 10px; /* Thêm bo góc */
+    display: inline-block;
+    padding: 15px 60px;
+    background-color: #40add7;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s, border-color 0.2s; /* Thêm hiệu ứng chuyển đổi */
+}
+
+
+/* --- CHẤM CHỈ BÁO (DOTS) --- */
+.slide-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.6s ease;
+}
+
+    .dot.active {
+        background-color: #fff;
+        border: 2px solid #007bff;
+    }
+
+/*Style cho phần Search*/
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 10px;
+}
+
+.search-input {
+    width: 500px;
+    padding: 10px;
+    border: 1px solid #808080;
+    border-radius: 5px 0 0 5px;
+}
+
+.search-button {
+    padding: 10px 20px;
+    background-color: #fa5f43;
+    border: none;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+
+    .search-button:hover {
+        background-color: #555;
+    }
+
+.searchProd {
+    text-align: center;
+}
+
+#searchProd h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: brown;
+}
+

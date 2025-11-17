@@ -1,0 +1,415 @@
+﻿@{
+    //Lấy thôn tin giỏ hàng
+    var cart = Session["Cart"] as _24DH110167_MyStore.Models.ViewModel.Cart;
+
+    //tạo đối tượng ViewBag.pmmoder dạng PersonalMenuVm, Và lưu trong ViewBag,
+    //khởi tạo giá trị dựa trên các thông tin tài khoản đăng nhập
+    ViewBag.pmmodel = new _24DH110167_MyStore.Models.ViewModel.PersonalMenuVM
+    {
+        IsLoggedIn = User.Identity.IsAuthenticated,
+        Username = User.Identity.IsAuthenticated ? User.Identity.Name : string.Empty
+
+    };
+
+    //nếu giỏ hàng không rỗng , thì gán số lượng sản phẩm trong giỏ hàng vào CartCount
+    if (cart != null && cart.Items.Any())
+    {
+        ViewBag.pmmodel.CartCount = cart.Items.Count();
+    }
+
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @*<link rel="stylesheet" href="https://fontawesome.com/icons/cart-shopping">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+
+        /*Container bên trong header để căn lề và định vị các thành phần */
+        .header-content {
+            max-width: 1400px; /*Chiều rộng tối đa của nội dung */
+            max-height: 100px;
+            margin: 0 auto; /*Căn giữa nội dung */
+            padding: 5px 10px;
+            display: flex;
+            align-items: center; /*Căn giữa theo chiều dọc */
+            justify-content: space-between; /*Phân bổ khoảng trống*/
+             /* Tăng chiều cao để có chỗ cho ảnh (có thể cần điều chỉnh) */
+        }
+        .header-logo img {
+            height: 100px;
+        }
+        /* --- LOGO --- */
+        .header-logo .logo-text {
+            font-size: 2.5em; /*
+            font-weight: 100;*/
+            color: #171a20; /* Dùng font-family thích hợp nếu có */
+        }
+
+       
+
+        /* --- NÚT CHỨC NĂNG (ACTIONS) --- */
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Nút TÀI KHOẢN */
+        .action-link {
+            text-decoration: none;
+            color: #007bff; /* Màu xanh nổi bật */
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 20px;
+        }
+
+        /* Nút ĐĂNG KÝ LÁI THỬ */
+        .action-button {
+            background-color: #0056ff; /* Màu xanh đậm */
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /*.action-button:hover {
+                background-color: #0047d1;
+            }*/
+
+        /* Icon Cart */
+        .menu-cart {
+            /* Bổ sung các thuộc tính bị thiếu: */
+            position: relative; /* QUAN TRỌNG: Cần thiết nếu bạn muốn thêm số đếm (badge) */
+            background-color: #fff; /* Thêm màu nền xám nhạt */
+            border-radius: 6px; /* Thêm bo góc */
+            margin-right: 10px; /* Thêm khoảng cách lề trái */
+            cursor: pointer; /* Thêm con trỏ bàn tay */
+            transition: background-color 0.2s, border-color 0.2s; /* Thêm hiệu ứng chuyển đổi */
+            /* Các thuộc tính đã có, dùng để định hình nút: */
+            display: flex;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ccc;
+        }
+
+            /* --- 2. Trạng thái Rê chuột (.menu-cart:hover) --- */
+            .menu-cart:hover {
+                background-color: #fff;
+                border-color: #aaa;
+            }
+
+            /* --- 3. Tạo kiểu cho Thẻ Liên kết (a) bên trong --- */
+            .menu-cart a {
+                /* Đảm bảo link chiếm toàn bộ kích thước để dễ click: */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                height: 100%;
+                text-decoration: none;
+            }
+
+            /* --- 4. Tạo kiểu cho Icon Giỏ hàng (i) --- */
+            .menu-cart .fa-solid.fa-cart-shopping {
+                /* Màu sắc và kích thước icon: */
+                color: #050505;
+                font-size: 18px;
+                line-height: 1;
+            }
+
+
+
+        /* --- FOOTER CHUNG --- */
+        .main-footer {
+            background-color: #f7f7f7; /* Màu nền xám nhạt */
+            padding: 40px 0;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #4a4a4a;
+        }
+
+        .footer-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            /* Dùng wrap để đảm bảo responsive nếu cần */
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        /* --- CỘT (COLUMNS) --- */
+        .footer-col {
+            /* Đảm bảo mỗi cột chiếm tỷ lệ bằng nhau trên không gian được cấp */
+            flex-grow: 1;
+            /* Đặt cơ sở khoảng cách ban đầu để tránh bị ép quá mức */
+            flex-basis: 0;
+            padding: 0 15px;
+            min-width: 250px; /* Giới hạn chiều rộng tối thiểu cho mỗi cột */
+        }
+
+        /* --- CỘT 1: THÔNG TIN CÔNG TY (INFO-COL) --- */
+        .info-col p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .footer-logo .logo-text {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #171a20;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+
+
+        .copyright {
+            font-size: 12px;
+            color: #999;
+            margin-top: 15px;
+        }
+
+        /* --- CỘT 2: MENU (MENU-COL) --- */
+        .menu-group {
+            margin-bottom: 15px;
+        }
+
+        .menu-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #171a20;
+            margin-bottom: 5px;
+        }
+
+        .menu-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-col li a {
+            text-decoration: none;
+            color: #4a4a4a;
+            display: block;
+            padding: 5px 0;
+        }
+
+        .menu-col .dropdown h4 {
+            cursor: pointer;
+        }
+
+        .menu-col .arrow {
+            /* Tạo mũi tên giả cho dropdown */
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 4px solid #4a4a4a;
+            margin-left: 5px;
+        }
+
+        /* --- CỘT 3: LIÊN HỆ (CONTACT-COL) --- */
+        .contact-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #171a20;
+            margin-bottom: 15px;
+            margin-top: 15px; /* Khoảng cách cho Speak-up Hotline */
+        }
+
+            .contact-col h4:first-child {
+                margin-top: 0;
+            }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+            .contact-item .icon {
+                font-size: 18px;
+                margin-right: 10px;
+                color: #007bff; /* Màu xanh cho icon */
+            }
+
+            .contact-item a {
+                text-decoration: none;
+                color: #007bff;
+                font-weight: bold;
+            }
+
+        .contact-col social-icons {
+            text-decoration: none;
+            color: #fff;
+            background-color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .social-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #171a20;
+            margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #fff;
+            background-color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="body">
+
+    @*@{ var model = Session["User"] as _24DH110167_MyStore.Models.User}*@
+
+    @*Header Bootstrap mới*@
+    <header class="main-header">
+        <div class="header-content">
+
+            <div class="header-logo">
+                <a class="navbar-brand" href="~/Home/Index">
+                    <img src="https://goldencycles.com/wp-content/uploads/2025/02/7.png" alt="Logo Fastor">
+                </a>
+            </div>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-black bg-white fw-semibold">
+
+            </nav>
+
+            <div class="header-actions">
+                <nav class="menu-cart">
+                    <a href="@Url.Action("Index2", "Cart")">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                    <span class="cart-count"></span>
+                </nav>
+
+                @{if (User != null)
+                    {
+                        <a href="@Url.Action("Register", "Account")" class="action-link">ĐĂNG KÝ </a>
+                        <button class="action-button"> @Html.ActionLink("ĐĂNG NHẬP", "Login", "Account", new { area = "" }, new { @class = "action-button" })</button>
+                    }
+
+                    @*trả về tên đăng nhập*@
+                    else
+                    {
+                        @*<a style="color:ghostwhite" href="#" class="action-link">@user.Username </a>*@
+                        
+                        <button class="action-button"> @Html.ActionLink("ĐĂNG XUẤT", "#", "#", new { area = "" }, new { @class = "action-button" })</button>
+                    }
+                }
+
+
+            </div>
+
+        </div>
+    </header>
+    
+
+
+    <div>
+        @RenderBody()
+
+    </div>
+
+    <hr />
+    <footer class="main-footer">
+        <div class="footer-container">
+
+            <div class="footer-col info-col">
+                <div class="footer-logo">
+                    <span class="logo-text"><img src="https://goldencycles.com/wp-content/uploads/2025/02/7.png" alt="Logo fastor<"></span>
+                </div>
+                <p>Công ty TNHH Kinh doanh Thương mại và Dịch vụ </p>
+                
+               
+
+
+                <p class="copyright">fastor. All rights reserved. © Copyright 2025</p>
+            </div>
+
+            <div class="footer-col menu-col">
+                <div class="menu-group">
+                    <p><strong>MST/MSDN:</strong> 0108926276 do Sở KH&ĐT TP. Hà Nội cấp lần đầu ngày 01/10/2019 và các lần thay đổi tiếp theo.</p>
+                </div>
+                <div class="menu-group">
+                    <h4>VỀ fastor</h4>
+                    <p><strong>Địa chỉ trụ sở chính:</strong> Số 7, Đường Bằng Lăng 1, Khu đô thị Vinhomes Riverside, Phường Phúc Lợi, Thành phố Hà Nội, Việt Nam.</p>
+                </div>
+                <div class="menu-group dropdown">
+                    <h4>TIN TỨC <span class="arrow"></span></h4>
+                </div>
+                <div class="menu-group">
+                    <h4>SHOWROOM & ĐẠI LÝ</h4>
+                </div>
+                <div class="menu-group dropdown">
+                    <h4>ĐIỀU KHOẢN CHÍNH SÁCH <span class="arrow"></span></h4>
+                </div>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>DỊCH VỤ KHÁCH HÀNG</h4>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <a href="tel:1900232389">1900 23 23 89</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <a href="mailto:support.vn@fastor.com">support.vn@fastor.com</a>
+                </div>
+
+                <h4>SPEAK-UP HOTLINE</h4>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <a href="tel:+842444582193">+84 24 4458 2193</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <a href="mailto:v.speakup@fastor.vn">v.speakup@fastor.vn</a>
+                </div>
+            </div>
+
+            <div class="footer-col social-col">
+                <h4>Kết nối với fastor</h4>
+                <div class="social-icons">
+                    <a href="#"><span class="icon">f</span></a> <a href="#"><span class="icon">y</span></a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

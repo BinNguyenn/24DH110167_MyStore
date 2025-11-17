@@ -1,0 +1,28 @@
+﻿@model _24DH110167_MyStore.Models.Category
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>THÔNG TIN CHI TIẾT DANH MỤC</h2>
+
+<div>
+    
+    <hr />
+    <dl class="media-middle">
+        <dt>
+            @*@Html.DisplayNameFor(model => model.CategoryName)*@
+           Tên danh mục
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CategoryName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Cập nhật ", "Edit", new { id = Model.CategoryID }, new {@class = "btn btn-primary btn-sm"}) |
+    @Html.ActionLink("Quay lại trang danh sách", "Index", null, new {@class = "btn btn-primary btn-sm"})
+</p>

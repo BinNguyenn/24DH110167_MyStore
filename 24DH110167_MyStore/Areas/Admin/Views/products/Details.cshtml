@@ -1,0 +1,20 @@
+﻿@model _24DH110167_MyStore.Models.Product
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+<h2>CHI TIẾT SẢN PHẨM </h2>
+
+@Html.Partial("PViewDetailsProductInfo", Model)
+
+
+<div class="form-group">
+    <div class="col-md-offset-4 col-md-8">
+        @Html.ActionLink("Cập nhật", "Edit", new { id = Model.ProductID, @class = "btn btn-primary btn-sm " })  |
+        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-primary btn-sm " })
+    </div>
+</div>

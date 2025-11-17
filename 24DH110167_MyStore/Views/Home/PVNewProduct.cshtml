@@ -1,0 +1,104 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.HomeProductVM
+@using PagedList.Mvc;
+
+<style>
+    .listProduct {
+        padding: 4px 20px;
+    }
+
+        .listProduct h2 {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+    .list-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 50px;
+        list-style: none;
+        padding: 0;
+        margin-right: 2px;
+        margin-left: 2px;
+    }
+
+    .lproduct-item {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        transition: .25s ease;
+    }
+
+        .lproduct-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .lproduct-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+    .prodName {
+        margin: 8px 0 5px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .prodPrice {
+        color: #d10024;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .prodSale {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .pagination-container {
+        margin-top: 25px;
+        text-align: center;
+    }
+</style>
+
+@*Hiển thị danh sách sản phẩm*@
+@if (Model.NewProducts != null && Model.NewProducts.Any())
+{
+    <section class="container-fluid listProduct">
+        <h2>Sản phẩm mới</h2>
+        <div class="list-container">
+            @foreach (var product in Model.NewProducts)
+            {
+                
+                <div class="lproduct-item">
+                    <div>
+                        <a href="@Url.Action("ProductDetails", "Home", new { id = product.ProductID })">
+                            <img src="@Html.DisplayFor(modelItem => product.ProductImage)" />
+                    </div>
+                    <div>
+                        <p class="prodPrice">@Html.DisplayFor(modelItem => product.ProductPrice) </p>
+                        <p class="prodName">@Html.DisplayFor(modelItem => product.ProductName) </p>
+                        <p class="prodSale"> Đã bán:&nbsp; @Html.DisplayFor(modelItem => product.OrderDetails.Count) </p>
+
+                    </div>
+                </div>
+                
+            }
+        </div>
+    </section>
+
+    @*Hiển thị phân trang*@
+    <div class="pagination-container">
+        @Html.PagedListPager(Model.NewProducts, page => Url.Action("Index", new { page, searchTerm = Model.SearchTerm }))
+    </div>
+}
+else
+{
+    <p>Không tìm được sản phẩm nào phù hợp.</p>
+}

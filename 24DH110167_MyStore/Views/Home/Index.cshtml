@@ -1,0 +1,41 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.HomeProductVM
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" type="text/css" href="~/Content/myStyle/CustomerListHome.css" />
+
+
+
+
+@*Phần Banner*@
+<section class="banner">
+
+    <div class="banner-content">
+        <a href="#" class="btnBanner">Xem sản phẩm</a>
+    </div>
+
+</section>
+
+@*Phần tìm kiếm sản phẩm*@
+<section class="container-fluid searchProd">
+
+    @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+    {
+        <div class="form-group search-container">
+            @Html.TextBoxFor(m => m.SearchTerm, new { @class = "search-input", placeholder = "Nhập sách muốn tìm" })
+            <button type="submit" class="search-button">Tìm kiếm</button>
+        </div>
+    }
+</section>
+
+<hr />
+
+@*Phần sản phẩm nổi bật*@
+@Html.Partial("PVFeatureProduct", Model)
+
+@*Phần sản phẩm mới*@
+@Html.Partial("PVNewProduct", Model)
+
+
